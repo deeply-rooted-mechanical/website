@@ -431,3 +431,16 @@ footer.site{background:#262b32}
  .projects.n2{grid-template-columns:1fr}
 }
 @media (max-width:1020px){header nav .has-sub{width:100%}header nav .has-sub > a{display:flex;width:100%}}
+/* blog */
+.crumb{margin:0 0 6px;font-weight:700;font-size:.95rem}
+.article h2{font-size:clamp(1.3rem,2.4vw,1.65rem);margin:34px 0 10px}
+.article ul{padding-left:22px;margin:0 0 18px}
+.article li{margin:6px 0}
+.article p{margin:0 0 16px}
+.answer{background:var(--gray-l);border-left:4px solid var(--navy);padding:16px 20px;border-radius:8px;font-size:1.08rem}
+.posts{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.posts a{display:block;padding:24px 26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.posts a:hover{border-color:var(--navy)}
+.posts h2{font-size:clamp(1.25rem,2.4vw,1.55rem);margin:4px 0 8px;color:var(--navy-d)}
+.posts p{margin:0 0 10px;color:var(--muted)}
+.post-date{font-size:.9rem;color:var(--muted);font-weight:700}
