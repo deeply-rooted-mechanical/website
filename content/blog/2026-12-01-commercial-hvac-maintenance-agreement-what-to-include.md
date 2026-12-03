@@ -37,7 +37,7 @@ Some agreements include filters and belts; some bill them separately. Either is 
 
 Since January 1, 2026, EPA leak-repair rules apply to many appliances holding 15 pounds or more of HFC refrigerant (or certain replacement refrigerants), with repair deadlines once a leak passes a set rate. Some residential and light commercial air conditioning equipment is exempt, so whether a particular unit is covered depends on what it is and how much refrigerant it holds. Either way, your agreement should include leak checks and a written record of any refrigerant added.
 
-On the equipment side, all the new equipment we install uses R-454B (or R-32 where a design calls for it), refrigerants with a much lower climate impact than the R-410A most older units use. If you still have aging R-410A units, maintenance visits are the right time to decide which ones get replaced first.
+On the equipment side, all the new equipment we install uses a current low-GWP refrigerant such as R-454B, R-454A or R-32, with a much lower climate impact than the R-410A most older units use. If you still have aging R-410A units, maintenance visits are the right time to decide which ones get replaced first.
 
 ## 5. A written report after every visit
 
