@@ -24,6 +24,7 @@ LICENSE = "7118932"   # Michigan Mechanical Contractor License (exp. 08/31/2027)
 FACEBOOK = "https://www.facebook.com/profile.php?id=61579592821615"
 LINKEDIN = "https://www.linkedin.com/company/deeply-rooted-mechanical"
 GOOGLE_PROFILE = "https://www.google.com/maps?cid=12884188372933293353"
+YELP = "https://www.yelp.com/biz/deeply-rooted-mechanical-brighton-3"
 GOOGLE_REVIEW = "https://g.page/r/CSk16NMP1c2yEAE/review"
 GOOGLE_RATING = "5.0"
 GOOGLE_COUNT = 95          # update when the count moves (checked 11/16/2026)
@@ -186,7 +187,7 @@ def schema():
         "knowsAbout": ["Commercial HVAC", "Rooftop unit (RTU) replacement", "Commercial HVAC maintenance agreements",
                        "Design-build HVAC", "Tenant build-out HVAC", "Sheet metal ductwork", "Boiler service",
                        "Ductless mini split systems", "Furnace repair", "Air conditioning repair"],
-        "hasMap": GOOGLE_PROFILE, "slogan": SLOGAN, "sameAs": [FACEBOOK, LINKEDIN, GOOGLE_PROFILE],
+        "hasMap": GOOGLE_PROFILE, "slogan": SLOGAN, "sameAs": [FACEBOOK, LINKEDIN, GOOGLE_PROFILE, YELP],
     }
 
 
