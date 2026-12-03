@@ -76,20 +76,23 @@ def icon(name, size=28):
 
 STARS = "".join(icon("star", 22) for _ in range(5))
 
+# Sign-ups run through Rooted (change list #104, 12/3/2026): one Join form for every plan; Rooted invoices the year and books the first visit once it is paid.
+JOIN_URL = "https://crm.deeplyrootedhvac.com/api/plan/join"
+
 PLANS = [
-    ("Furnace and AC", "$495", "https://connect.intuit.com/portal/app/CommerceNetwork/view/scs-v1-d741d524baba4b41be768d5c2c191868422cca07cba14e92ac8d46c62c5ddaa0fe55ff92fabf47f3b2ccc54a9a123eab",
+    ("Furnace and AC", "$495", JOIN_URL,
      "For homes with a furnace and central air conditioning.",
      ["Spring visit: your air conditioner checked and tuned before cooling season",
       "Fall visit: your furnace checked and tuned before heating season",
       "Priority scheduling when something goes wrong",
       "10% off parts and labor, plus reduced emergency visit premiums"]),
-    ("Ductless Mini Split", "$295", "https://connect.intuit.com/portal/app/CommerceNetwork/view/scs-v1-77f76ac06b3a4b2fa6e25d38d558ec6f4161a28fa0c14a04b7bd1b167e8acaaed6dea995f78e476bbd780709297c07e6",
+    ("Ductless Mini Split", "$295", JOIN_URL,
      "For homes heated and cooled by a ductless mini split.",
      ["Spring and fall visits to clean, check and tune your system",
       "Heating and cooling performance checked each season",
       "Priority scheduling when something goes wrong",
       "10% off parts and labor, plus reduced emergency visit premiums"]),
-    ("Boiler", "$595", "https://connect.intuit.com/portal/app/CommerceNetwork/view/scs-v1-0bbab20d75cb4d25ac2c239e2003df9715a0741281614daf9bcada283a668c5d38213cd1c0f44802a84d909006a2a524",
+    ("Boiler", "$595", JOIN_URL,
      "For homes with boiler or radiant heat.",
      ["Two visits a year to check and tune your boiler",
       "Safety and performance checked before heating season",
@@ -776,7 +779,7 @@ PLANS_PAGE = f"""<section class="page-hero dim" style="--hero:url('/assets/img/f
 </div></section>
 
 <section class="plans"><div class="wrap">
-<div class="section-head center"><h2>Choose your plan</h2><p>Billed yearly through our secure QuickBooks checkout. Questions? Call <a class="nw" href="tel:{TEL}">{PHONE}</a>.</p></div>
+<div class="section-head center"><h2>Choose your plan</h2><p>Paid once a year - card or bank on file renews automatically, or we send you an invoice. We book your first visit as soon as it is paid. Questions? Call <a class="nw" href="tel:{TEL}">{PHONE}</a>.</p></div>
 <div class="plan-grid">{plan_cards()}</div>
 </div></section>
 
