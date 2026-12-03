@@ -266,7 +266,7 @@ def footer():
 </div>
 <div>
 <h3>Services</h3>
-<ul class="flinks"><li><a href="/commercial">Commercial HVAC</a></li><li><a href="/rtu-replacement">Rooftop unit replacement</a></li><li><a href="/commercial-maintenance">Commercial maintenance</a></li><li><a href="/design-build">Design-build and GCs</a></li><li><a href="/residential">Residential HVAC</a></li><li><a href="/rooted-assurance-program">Home maintenance plans</a></li></ul>
+<ul class="flinks"><li><a href="/commercial">Commercial HVAC</a></li><li><a href="/rtu-replacement">Rooftop unit replacement</a></li><li><a href="/commercial-maintenance">Commercial maintenance</a></li><li><a href="/design-build">Design-build and GCs</a></li><li><a href="/residential">Residential HVAC</a></li><li><a href="/rooted-assurance-program">Home maintenance plans</a></li><li><a href="/blog">Blog</a></li></ul>
 </div>
 <div>
 <h3>Reviews and social</h3>
@@ -658,6 +658,7 @@ COMM_PM = f"""<section class="page-hero" style="--hero:url('/assets/img/service-
 <div class="section-head center"><h2>Maintenance agreement questions</h2></div>
 <p class="cost-line"><b>What it costs:</b> priced by the equipment you have and how often we visit. Your Free Equipment Assessment comes with a written maintenance proposal and one yearly price, so you know the cost before you sign anything.</p>
 {faq_html(PM_FAQ)}
+<p class="note center">Comparing agreements? Read <a href="/blog/commercial-hvac-maintenance-agreement-what-to-include/">what a commercial HVAC maintenance agreement should include</a>.</p>
 <p class="note center">Looking for a plan for your home? See our <a href="/rooted-assurance-program">Rooted Assurance home plans</a>.</p>
 </div></section>
 {reviews_block(["joe", "andrew"], "What commercial customers say")}
@@ -983,6 +984,94 @@ NOTFOUND = f"""<section class="page-hero short"><div class="wrap">
 """
 
 
+# ---------------- blog ----------------
+# One Markdown file per article in content/blog/ (front matter: title, description, slug, date).
+# Supported: paragraphs, "## " headings, "- " lists, **bold**, [links](/path/). A "## Frequently asked questions"
+# section is written as **Question?** on one line and the answer on the next; it becomes FAQ dropdowns + FAQ schema.
+BLOG_DIR = os.path.join(ROOT, "content", "blog")
+FAQ_HEAD = "Frequently asked questions"
+
+
+def inline(t):
+    t = e(t, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', t)
+
+
+def md_blocks(text):
+    out = []
+    for block in re.split(r"\n\s*\n", text.strip()):
+        lines = block.strip().splitlines()
+        if block.startswith("## "):
+            out.append(f"<h2>{inline(block[3:].strip())}</h2>")
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        else:
+            out.append(f"<p>{inline(' '.join(l.strip() for l in lines))}</p>")
+    return "\n".join(out)
+
+
+def load_posts():
+    posts = []
+    for fn in sorted(os.listdir(BLOG_DIR)) if os.path.isdir(BLOG_DIR) else []:
+        if not fn.endswith(".md"):
+            continue
+        raw = open(os.path.join(BLOG_DIR, fn), encoding="utf-8").read()
+        _, fm, body = raw.split("---", 2)
+        meta = dict(l.split(": ", 1) for l in fm.strip().splitlines())
+        assert len(meta["description"]) <= 155, f"{fn}: meta description over 155 characters"
+        body, _, faq_txt = body.partition(f"## {FAQ_HEAD}")
+        faqs = re.findall(r"\*\*(.+?)\*\*\n(.+)", faq_txt)
+        answer, _, rest = body.strip().partition("\n\n")
+        y, m, d = (int(x) for x in meta["date"].split("-"))
+        months = ["January", "February", "March", "April", "May", "June", "July", "August",
+                  "September", "October", "November", "December"]
+        posts.append(dict(meta, path=f"/blog/{meta['slug']}", answer=answer.strip(), body=rest,
+                          faqs=faqs, nice_date=f"{months[m - 1]} {d}, {y}"))
+    return sorted(posts, key=lambda p: p["date"], reverse=True)
+
+
+POSTS = load_posts()
+
+
+def article_schema(p):
+    url = SITE + slash(p["path"])
+    return {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
+            "description": p["description"], "datePublished": p["date"], "dateModified": p["date"],
+            "url": url, "mainEntityOfPage": url, "image": SITE + "/assets/img/service-tech.jpg",
+            "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}}
+
+
+def post_body(p):
+    faq = (f'<section class="faq"><div class="wrap narrow"><div class="section-head center"><h2>{FAQ_HEAD}</h2></div>'
+           f'{faq_html(p["faqs"])}</div></section>') if p["faqs"] else ""
+    return f"""<section class="page-hero short" style="--hero:url('/assets/img/service-tech.jpg')"><div class="wrap">
+<p class="crumb"><a href="/blog/">Blog</a></p>
+<h1>{e(p["title"])}</h1>
+<p>{p["nice_date"]} &middot; {NAME}</p>
+</div></section>
+<section class="article"><div class="wrap narrow">
+<p class="answer"><b>The short answer:</b> {inline(p["answer"])}</p>
+{md_blocks(p["body"])}
+</div></section>
+{faq}
+{cta_band("Want a second look at your equipment?")}
+"""
+
+
+def blog_index():
+    items = "".join(f'<li><a href="{slash(p["path"])}"><span class="post-date">{p["nice_date"]}</span>'
+                    f'<h2>{e(p["title"])}</h2><p>{e(p["description"])}</p>'
+                    f'<span class="more">Read the article {icon("arrow", 16)}</span></a></li>' for p in POSTS)
+    return f"""<section class="page-hero short" style="--hero:url('/assets/img/rooftop-units.jpg')"><div class="wrap">
+<h1>Heating and cooling answers for building owners</h1>
+<p>Plain answers to the questions owners and property managers across Southeast Michigan ask us most.</p>
+</div></section>
+<section class="blog-list"><div class="wrap narrow"><ul class="posts">{items}</ul></div></section>
+{cta_band()}
+"""
+
+
 P = "Deeply Rooted Mechanical"
 PAGES = [
     ("/", "index.html", "Commercial HVAC Contractor in Brighton, MI | Deeply Rooted Mechanical",
@@ -1010,6 +1099,13 @@ PAGES = [
      "A faith-driven heating and cooling contractor in Brighton serving Southeast Michigan. Our owner's story, core values and team.", ABOUT, [faq_schema(ABOUT_FAQ)]),
     ("/contact", "contact/index.html", f"Request Service, an Assessment or a Quote | {P}",
      "Request HVAC service, a Free Equipment Assessment or a quote. 24/7 emergency service: call (810) 360-9664 and press 1.", CONTACT, []),
+    ("/blog", "blog/index.html", f"Commercial HVAC Answers for Building Owners | {P}",
+     "Plain answers on commercial HVAC maintenance, rooftop units and planning for building owners and property managers in Southeast Michigan.", blog_index(), []),
+] + [
+    (p["path"], p["path"].lstrip("/") + "/index.html", f'{p["title"]} | {P}', p["description"], post_body(p),
+     [article_schema(p)] + ([faq_schema(p["faqs"])] if p["faqs"] else []))
+    for p in POSTS
+] + [
     ("/thanks", "thanks/index.html", f"Thank You | {P}", "Your request was received.", THANKS, []),
     ("/privacy-policy", "privacy-policy/index.html", f"Privacy Policy | {P}", "Privacy policy for deeplyrootedhvac.com and text messaging.", PRIVACY, []),
     ("/terms-of-service", "terms-of-service/index.html", f"Terms of Service | {P}", "Terms of service for deeplyrootedhvac.com and text messaging.", TERMS, []),
