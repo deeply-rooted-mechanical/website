@@ -501,3 +501,26 @@ footer.site{background:#262b32}
  .hh-cta{width:100%}
  .hh-cta .btn{flex:1;width:auto}
 }
+/* hero plan line: white card (Matt's pick 12/4/2026 ~7 PM, option B) - green only on the checks */
+.hero-home{border-top:0;margin-top:24px;padding:16px 20px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);color:var(--ink)}
+.hero-home .hh-k{color:var(--navy)}
+.hero-home .hh-t b{color:var(--navy-d)}
+.hero-home .hh-checks{color:var(--navy-d)}
+.hero-home .hh-cta .btn{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hero .hero-home a.hh-link{color:var(--navy)}
+@media (max-width:640px){.hero-home{padding:12px 14px;margin-top:14px}}
+/* plan line layout: title + checks on the left, buttons on the right (desktop); tighter on phones */
+.hero-home{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t cta" "c cta";gap:8px 28px;align-items:center}
+.hero-home .hh-t{grid-area:t}.hero-home .hh-checks{grid-area:c}.hero-home .hh-cta{grid-area:cta}
+@media (max-width:1020px){.hero-home{grid-template-columns:1fr;grid-template-areas:"t" "c" "cta"}}
+@media (max-width:640px){
+ .hero .wrap{padding-top:18px;padding-bottom:20px}
+ .hero h1{font-size:1.6rem}
+ .hero .cta-row{margin-top:12px;gap:8px}
+ .hero .cta-row .btn{min-height:44px}
+ .hero-home{gap:6px;margin-top:12px}
+ .hh-t b{font-size:1rem}
+ .hh-checks{gap:4px 12px;font-size:.9rem}
+ .hh-checks .mb-check.sm{width:20px;height:20px}
+ .hh-cta .btn{min-height:42px}
+}
