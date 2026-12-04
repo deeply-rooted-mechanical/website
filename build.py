@@ -80,25 +80,34 @@ STARS = "".join(icon("star", 22) for _ in range(5))
 JOIN_URL = "https://crm.deeplyrootedhvac.com/api/plan/join"
 
 PLANS = [
-    ("Furnace and AC", "$495", JOIN_URL,
+    ("Furnace and AC", "$495", JOIN_URL + "?plan=furnace_ac",
      "For homes with a furnace and central air conditioning.",
      ["Spring visit: your air conditioner checked and tuned before cooling season",
       "Fall visit: your furnace checked and tuned before heating season",
       "Priority scheduling when something goes wrong",
       "10% off parts and labor, plus reduced emergency visit premiums"]),
-    ("Ductless Mini Split", "$295", JOIN_URL,
+    ("Ductless Mini Split", "$295", JOIN_URL + "?plan=minisplit",
      "For homes heated and cooled by a ductless mini split.",
      ["Spring and fall visits to clean, check and tune your system",
       "Heating and cooling performance checked each season",
       "Priority scheduling when something goes wrong",
       "10% off parts and labor, plus reduced emergency visit premiums"]),
-    ("Boiler", "$595", JOIN_URL,
+    ("Boiler", "$595", JOIN_URL + "?plan=boiler",
      "For homes with boiler or radiant heat.",
      ["Two visits a year to check and tune your boiler",
       "Safety and performance checked before heating season",
       "Priority scheduling when something goes wrong",
       "10% off parts and labor, plus reduced emergency visit premiums"]),
 ]
+
+# What a Rooted Assurance member gets (change list #152, Matt 12/4/2026): green check marks like the PM proposal,
+# the core 3 primary, the rest secondary. Rooted's Join page shows the same list (crm/netlify/functions/api.mjs joinPage).
+MEMBER_PRIMARY = [
+    ("Two tune-ups a year", "A spring cooling visit and a fall heating visit. We call you to schedule, so you never have to remember."),
+    ("Priority scheduling", "Members move to the front of the line when something goes wrong."),
+    ("10% off parts and labor", "On every repair, for as long as you are a member."),
+]
+MEMBER_MORE = ["Reduced emergency visit premiums", "A written report with photos after every visit", "Member savings tracked - see what you have saved since joining"]
 
 TEAM = [("matt", "Matt Pastor", "Owner"), ("ken", "Ken Crider", "Superintendent"),
         ("chase", "Chase Fackler", "Service Manager"), ("don", "Don Sleep", "Service Technician"),
@@ -162,8 +171,9 @@ NAV = [("/", "Home", None),
        ("/commercial", "Commercial", [("/commercial", "Commercial HVAC"), ("/rtu-replacement", "Rooftop unit replacement"),
                                       ("/design-build", "Design-build and general contractors"), ("/projects", "Featured projects")]),
        ("/residential", "Residential", None),
-       ("/commercial-maintenance", "Maintenance", [("/commercial-maintenance", "Commercial maintenance agreements"),
-                                                    ("/rooted-assurance-program", "Home maintenance plans")]),
+       ("/maintenance", "Maintenance", [("/maintenance", "All maintenance plans"),
+                                        ("/commercial-maintenance", "Commercial maintenance agreements"),
+                                        ("/rooted-assurance-program", "Home plans - Rooted Assurance")]),
        ("/about-us", "About", None),
        ("/contact", "Contact", None)]
 
@@ -320,7 +330,7 @@ def buttons(dark=True, kind="all"):
                 f'<a class="btn btn-outline{" on-dark" if dark else ""}" href="tel:{TEL}">{icon("phone", 20)} Call {PHONE}</a></div>')
     if kind == "home":   # residential pages: no commercial assessment
         out.append(f'<a class="btn {sec}" href="/contact?type=quote">{icon("clipboard", 20)} Request a Quote</a>')
-        out.append(f'<a class="btn btn-outline{" on-dark" if dark else ""}" href="/rooted-assurance-program">{icon("calendar", 20)} Maintenance Plans</a>')
+        out.append(f'<a class="btn btn-outline{" on-dark" if dark else ""}" href="/rooted-assurance-program">{icon("calendar", 20)} Join Rooted Assurance</a>')
     else:
         out.append(f'<a class="btn {sec}" href="/contact?type=assessment">{icon("calendar", 20)} Free Equipment Assessment</a>')
         out.append(f'<a class="btn btn-outline{" on-dark" if dark else ""}" href="/contact?type=quote">{icon("clipboard", 20)} Request a Quote</a>')
@@ -347,6 +357,28 @@ def trust_strip():
     star = (f'<li><span class="t-ic gold">{icon("star", 26)}</span><span><b><span data-g="rating">{GOOGLE_RATING}</span> stars on Google</b>'
             f'<small><span data-g="count">{GOOGLE_COUNT}</span> reviews</small></span></li>')
     return f'<section class="trust" aria-label="Why customers trust us"><div class="wrap"><ul>{items}{star}</ul></div></section>'
+
+
+def gcheck(cls="mb-check"):
+    return f'<span class="{cls}" aria-hidden="true">{icon("check", 18)}</span>'
+
+
+def member_benefits(more=True):
+    """Green-check benefits, PM-proposal style: the core 3 as tiles, the rest as a smaller line (#152)."""
+    tiles = "".join(f'<li class="mb-tile">{gcheck()}<b>{e(t)}</b><span class="d">{e(d)}</span></li>' for t, d in MEMBER_PRIMARY)
+    extra = "".join(f'<li>{gcheck()}{e(t)}</li>' for t in MEMBER_MORE) if more else ""
+    return f'<ul class="mb-tiles">{tiles}</ul>' + (f'<ul class="mb-more" aria-label="Also included">{extra}</ul>' if extra else "")
+
+
+def home_plan_band():
+    """Slim homeowner band under the home page trust strip (#152): one click to Join."""
+    checks = "".join(f'<li>{gcheck("mb-check sm")}{t}</li>' for t in ("2 tune-ups a year", "Priority scheduling", "10% off repairs"))
+    return f"""<section class="home-band" aria-label="Rooted Assurance for homeowners"><div class="wrap hb">
+<p class="hb-t"><span class="hb-k">{icon("home", 18)} For homeowners</span><b>Rooted Assurance maintenance plans from $295 a year</b></p>
+<ul class="hb-checks">{checks}</ul>
+<p class="hb-cta"><a class="btn btn-green" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="hb-link" href="/rooted-assurance-program">Compare plans</a></p>
+</div></section>
+"""
 
 
 def reviews_block(keys, title=None):
@@ -473,6 +505,7 @@ HOME = f"""<section class="hero" style="--hero:url('/assets/img/rtu-crane.jpg')"
 </div>
 </div></section>
 {trust_strip()}
+{home_plan_band()}
 
 <section class="video-feature"><div class="wrap video-inner">
 <div class="video-frame"><video controls preload="none" playsinline poster="/assets/video/springfield-poster.jpg" src="/assets/video/springfield-rtu-replacement.mp4" aria-label="Rooftop unit replacement job tour at Springfield Township Library"></video></div>
@@ -753,8 +786,9 @@ RESIDENTIAL = f"""<section class="page-hero dim" style="--hero:url('/assets/img/
 {img("safety-vest.jpg", "Deeply Rooted Mechanical team member")}
 <div>
 <h2>Rooted Assurance Program</h2>
-<p>Two tune-ups a year, priority scheduling and 10% off parts and labor. Plans start at $295 a year.</p>
-<a class="btn btn-white" href="/rooted-assurance-program">{icon("calendar", 20)} See the plans</a>
+<p>Home maintenance plans from $295 a year.</p>
+<ul class="hb-checks on-dark">{"".join(f'<li>{gcheck("mb-check sm")}{e(t)}</li>' for t, _ in MEMBER_PRIMARY)}</ul>
+<div class="cta-row"><a class="btn btn-green" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="btn btn-outline on-dark" href="/rooted-assurance-program">{icon("calendar", 20)} See the plans</a></div>
 </div>
 </div></section>
 {reviews_block(["steven", "kathy", "madeline", "anthony", "laura", "corey"], "What homeowners say")}
@@ -775,26 +809,52 @@ def plan_cards():
 PLANS_PAGE = f"""<section class="page-hero dim" style="--hero:url('/assets/img/furnace.jpg')"><div class="wrap">
 <h1>Rooted Assurance Program</h1>
 <p>Our home maintenance plans. We schedule your visits so you never have to remember, and you get priority service when something goes wrong.</p>
+<div class="cta-row"><a class="btn btn-green" href="#plans">Join now {icon("arrow", 18)}</a><a class="btn btn-outline on-dark" href="tel:{TEL}">{icon("phone", 20)} Call {PHONE}</a></div>
 {rating_badge("on-dark")}
 </div></section>
 
-<section class="plans"><div class="wrap">
-<div class="section-head center"><h2>Choose your plan</h2><p>Paid once a year - card or bank on file renews automatically, or we send you an invoice. We book your first visit as soon as it is paid. Questions? Call <a class="nw" href="tel:{TEL}">{PHONE}</a>.</p></div>
-<div class="plan-grid">{plan_cards()}</div>
+<section class="member"><div class="wrap">
+<div class="section-head center"><h2>What you get as a member</h2></div>
+{member_benefits()}
 </div></section>
 
-<section class="services"><div class="wrap">
-<div class="section-head center"><h2>Every plan includes</h2></div>
-{icon_cards([
-    ("calendar", "Two visits a year", "A spring cooling check and a fall heating check. We call you to schedule."),
-    ("bolt", "Priority scheduling", "Members move to the front of the line when something goes wrong."),
-    ("percent", "10% off parts and labor", "On every repair, plus reduced emergency visit premiums."),
-    ("shield", "Fewer breakdowns", "Small problems get caught early, which helps your equipment last longer."),
-], cols=4)}
+<section class="plans" id="plans"><div class="wrap">
+<div class="section-head center"><h2>Choose your plan</h2><p>Paid once a year - card or bank on file renews automatically (card payments add a 3% processing fee; bank is free), or we send you an invoice. We book your first visit as soon as it is paid. Questions? Call <a class="nw" href="tel:{TEL}">{PHONE}</a>.</p></div>
+<div class="plan-grid">{plan_cards()}</div>
+<p class="note center">Have more than one system? Pick any plan - you can add the others on the sign-up page.</p>
 <p class="note center">Have a business? See our <a href="/commercial-maintenance">commercial maintenance agreements</a>.</p>
 </div></section>
 {reviews_block(["laura", "anthony", "kathy"], "What homeowners say")}
 {cta_band("Questions about a plan?", kind="plans")}
+"""
+
+# Maintenance menu landing page (#152): business or home, one click either way
+MAINT_PAGE = f"""<section class="page-hero dim" style="--hero:url('/assets/img/service-tech.jpg')"><div class="wrap">
+<h1>Maintenance plans</h1>
+<p>Scheduled maintenance keeps your heating and cooling running, catches small problems early and puts you at the front of the line. Pick the plan that fits.</p>
+{rating_badge("on-dark")}
+</div></section>
+<section class="chooser"><div class="wrap ch-grid">
+<div class="ch-card">
+{img("service-tech.jpg", "Technicians servicing a rooftop unit")}
+<div class="ch-body">
+<p class="ch-k">{icon("building", 18)} For your business</p>
+<h2>Commercial maintenance agreements</h2>
+<p>Rooftop units, boilers, make-up air and more. Priced by your equipment after a free walk-through.</p>
+<ul class="checks">{"".join(f"<li>{icon('check', 20)} {t}</li>" for t in ("Twice-yearly or quarterly visits, filters included", "Priority scheduling and 10% off repairs", "A written report after every visit"))}</ul>
+<div class="cta-row"><a class="btn btn-navy" href="/commercial-maintenance">See commercial agreements {icon("arrow", 18)}</a><a class="btn btn-outline" href="/contact?type=assessment">Free Equipment Assessment</a></div>
+</div></div>
+<div class="ch-card home">
+{img("furnace.jpg", "New furnace installed by Deeply Rooted Mechanical")}
+<div class="ch-body">
+<p class="ch-k">{icon("home", 18)} For your home</p>
+<h2>Rooted Assurance plans</h2>
+<p>Furnace and AC, ductless mini split or boiler. From $295 a year.</p>
+<ul class="hb-checks col">{"".join(f'<li>{gcheck("mb-check sm")}{e(t)}</li>' for t, _ in MEMBER_PRIMARY)}</ul>
+<div class="cta-row"><a class="btn btn-green" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="btn btn-outline" href="/rooted-assurance-program">See the plans</a></div>
+</div></div>
+</div></section>
+{cta_band("Questions about maintenance?")}
 """
 
 OWNER_STORY = f"""<section class="owner"><div class="wrap owner-inner">
@@ -1096,6 +1156,8 @@ PAGES = [
     ("/residential", "residential/index.html", f"Furnace, AC and Boiler Service for Homes | {P}",
      "Home heating and cooling repair, replacement and maintenance across Southeast Michigan. Honest options, clean work, 24/7 emergency service.", RESIDENTIAL,
      [service_schema("Residential HVAC service", "Furnace, air conditioning, boiler and mini split repair, replacement and maintenance.", "/residential")]),
+    ("/maintenance", "maintenance/index.html", f"HVAC Maintenance Plans for Businesses and Homes | {P}",
+     "Commercial maintenance agreements and Rooted Assurance home plans from $295 a year: tune-ups, priority scheduling and 10% off repairs.", MAINT_PAGE, []),
     ("/rooted-assurance-program", "rooted-assurance-program/index.html", f"Rooted Assurance Home HVAC Maintenance Plans | {P}",
      "Two tune-ups a year, priority scheduling and 10% off parts and labor. Furnace and AC $495, mini split $295, boiler $595 per year.", PLANS_PAGE, []),
     ("/about-us", "about-us/index.html", f"About Us | {P}, Brighton, MI",
@@ -1121,7 +1183,6 @@ REDIRECTS = """# Old addresses from the previous site keep their rankings
 /Residential                           /residential/                301
 /about                                 /about-us/                   301
 /membership                            /rooted-assurance-program/   301
-/maintenance                           /commercial-maintenance/     301
 /deeplyrootedhvac.com/privacy-policy   /privacy-policy/             301
 /deeplyrootedhvac.com/terms-of-service /terms-of-service/           301
 """
