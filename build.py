@@ -371,13 +371,14 @@ def member_benefits(more=True):
 
 
 def home_plan_band():
-    """Slim homeowner band under the home page trust strip (#152): one click to Join."""
+    """Homeowner line at the bottom of the home-page hero (#152 rev, Matt 12/4/2026 6:53 PM): on a phone it shows on the
+    first screen without scrolling; only the check marks are green, everything else keeps the hero's navy/white look."""
     checks = "".join(f'<li>{gcheck("mb-check sm")}{t}</li>' for t in ("2 tune-ups a year", "Priority scheduling", "10% off repairs"))
-    return f"""<section class="home-band" aria-label="Rooted Assurance for homeowners"><div class="wrap hb">
-<p class="hb-t"><span class="hb-k">{icon("home", 18)} For homeowners</span><b>Rooted Assurance maintenance plans from $295 a year</b></p>
-<ul class="hb-checks">{checks}</ul>
-<p class="hb-cta"><a class="btn btn-green" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="hb-link" href="/rooted-assurance-program">Compare plans</a></p>
-</div></section>
+    return f"""<div class="hero-home" aria-label="Rooted Assurance for homeowners">
+<p class="hh-t"><span class="hh-k">{icon("home", 16)} For homeowners</span><b>Rooted Assurance plans from $295 a year</b></p>
+<ul class="hh-checks">{checks}</ul>
+<p class="hh-cta"><a class="btn btn-outline on-dark" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="hh-link" href="/rooted-assurance-program">Compare plans</a></p>
+</div>
 """
 
 
@@ -502,10 +503,10 @@ HOME = f"""<section class="hero" style="--hero:url('/assets/img/rtu-crane.jpg')"
 <p>Rooftop units, maintenance agreements, design-build, tenant build-outs and 24/7 emergency service for building owners, property managers and general contractors. We serve homeowners across the region as well.</p>
 {buttons(dark=True)}
 {rating_badge("on-dark")}
+{home_plan_band()}
 </div>
 </div></section>
 {trust_strip()}
-{home_plan_band()}
 
 <section class="video-feature"><div class="wrap video-inner">
 <div class="video-frame"><video controls preload="none" playsinline poster="/assets/video/springfield-poster.jpg" src="/assets/video/springfield-rtu-replacement.mp4" aria-label="Rooftop unit replacement job tour at Springfield Township Library"></video></div>
@@ -788,7 +789,7 @@ RESIDENTIAL = f"""<section class="page-hero dim" style="--hero:url('/assets/img/
 <h2>Rooted Assurance Program</h2>
 <p>Home maintenance plans from $295 a year.</p>
 <ul class="hb-checks on-dark">{"".join(f'<li>{gcheck("mb-check sm")}{e(t)}</li>' for t, _ in MEMBER_PRIMARY)}</ul>
-<div class="cta-row"><a class="btn btn-green" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="btn btn-outline on-dark" href="/rooted-assurance-program">{icon("calendar", 20)} See the plans</a></div>
+<div class="cta-row"><a class="btn btn-white" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="btn btn-outline on-dark" href="/rooted-assurance-program">{icon("calendar", 20)} See the plans</a></div>
 </div>
 </div></section>
 {reviews_block(["steven", "kathy", "madeline", "anthony", "laura", "corey"], "What homeowners say")}
@@ -809,7 +810,7 @@ def plan_cards():
 PLANS_PAGE = f"""<section class="page-hero dim" style="--hero:url('/assets/img/furnace.jpg')"><div class="wrap">
 <h1>Rooted Assurance Program</h1>
 <p>Our home maintenance plans. We schedule your visits so you never have to remember, and you get priority service when something goes wrong.</p>
-<div class="cta-row"><a class="btn btn-green" href="#plans">Join now {icon("arrow", 18)}</a><a class="btn btn-outline on-dark" href="tel:{TEL}">{icon("phone", 20)} Call {PHONE}</a></div>
+<div class="cta-row"><a class="btn btn-white" href="#plans">Join now {icon("arrow", 18)}</a><a class="btn btn-outline on-dark" href="tel:{TEL}">{icon("phone", 20)} Call {PHONE}</a></div>
 {rating_badge("on-dark")}
 </div></section>
 
@@ -851,7 +852,7 @@ MAINT_PAGE = f"""<section class="page-hero dim" style="--hero:url('/assets/img/s
 <h2>Rooted Assurance plans</h2>
 <p>Furnace and AC, ductless mini split or boiler. From $295 a year.</p>
 <ul class="hb-checks col">{"".join(f'<li>{gcheck("mb-check sm")}{e(t)}</li>' for t, _ in MEMBER_PRIMARY)}</ul>
-<div class="cta-row"><a class="btn btn-green" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="btn btn-outline" href="/rooted-assurance-program">See the plans</a></div>
+<div class="cta-row"><a class="btn btn-navy" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="btn btn-outline" href="/rooted-assurance-program">See the plans</a></div>
 </div></div>
 </div></section>
 {cta_band("Questions about maintenance?")}
