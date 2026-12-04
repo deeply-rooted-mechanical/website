@@ -444,3 +444,45 @@ footer.site{background:#262b32}
 .posts h2{font-size:clamp(1.25rem,2.4vw,1.55rem);margin:4px 0 8px;color:var(--navy-d)}
 .posts p{margin:0 0 10px;color:var(--muted)}
 .post-date{font-size:.9rem;color:var(--muted);font-weight:700}
+
+/* Rooted Assurance sign-up (change list #152): green check marks like the PM proposal, home-page band, Maintenance chooser */
+.btn-green{background:#2e7d32;color:#fff}
+.btn-green:hover{background:#25692a}
+.mb-check{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2e7d32;color:#fff}
+.mb-check .ic{width:19px;height:19px;stroke-width:3}
+.mb-check.sm{width:24px;height:24px}
+.mb-check.sm .ic{width:14px;height:14px}
+.member{background:#fff;padding-bottom:36px}
+.member + .plans{padding-top:36px}
+.mb-tiles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mb-tile{background:#eaf5ec;border-top:4px solid #2e7d32;border-radius:var(--radius);padding:22px;display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;align-content:start}
+.mb-tile b{font-size:1.25rem;color:var(--navy-d);line-height:1.25}
+.mb-tile .d{grid-column:1/-1;color:var(--ink)}
+.mb-more{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;color:var(--muted);font-size:.97rem}
+.mb-more li{display:flex;align-items:center;gap:8px}
+.mb-more .mb-check{width:22px;height:22px}
+.mb-more .mb-check .ic{width:13px;height:13px}
+.home-band{background:#eaf5ec;border-bottom:1px solid #cfe5d3;padding:18px 0}
+.hb{display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap}
+.hb-t{margin:0;flex:1 1 300px;line-height:1.35}
+.hb-k{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2e7d32}
+.hb-t b{display:block;font-size:1.12rem;color:var(--navy-d)}
+.hb-checks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:700;color:var(--navy-d)}
+.hb-checks li{display:flex;align-items:center;gap:8px}
+.hb-checks.on-dark{color:#fff;margin:14px 0 4px}
+.hb-checks.col{flex-direction:column;gap:10px;margin:14px 0 6px}
+.hb-cta{margin:0;display:flex;align-items:center;gap:18px;flex:none}
+.hb-cta .btn{min-height:48px;padding:11px 22px}
+.hb-link{font-weight:800;color:var(--navy)}
+.chooser{background:var(--gray-l)}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.ch-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border-top:6px solid var(--navy);display:flex;flex-direction:column}
+.ch-card.home{border-top-color:#2e7d32}
+.ch-card img{height:220px;width:100%;object-fit:cover}
+.ch-body{padding:24px 26px 6px;display:flex;flex-direction:column;flex:1}
+.ch-body .cta-row{margin-top:auto;padding:18px 0 20px}
+.ch-k{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.ch-card.home .ch-k{color:#2e7d32}
+.ch-body .checks{margin:6px 0 4px}
+@media (max-width:1020px){.mb-tiles{grid-template-columns:1fr}.ch-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.hb-cta{width:100%;flex-wrap:wrap}.hb-cta .btn{flex:1}.mb-more{flex-direction:column;align-items:flex-start;padding-left:6px}}
