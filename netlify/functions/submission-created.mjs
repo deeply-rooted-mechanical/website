@@ -1,6 +1,7 @@
 // Netlify runs this automatically for every VERIFIED form submission (spam is filtered out before it runs).
 // It forwards the "service-request" form to Rooted (crm.deeplyrootedhvac.com/api/webform), where it becomes a service call,
-// quote request, maintenance call or assessment for Chase. Rooted texts Chase and posts to Teams.
+// quote request, maintenance call or assessment for Chase (Rooted texts Chase and posts to Teams) - or, for "Build-out / new construction"
+// and quote requests that read like a project, a bid on Matt's board (Rooted change list #125, 12/4/2026: never Chase, never Service@).
 // Needs env var WEBFORM_KEY (set by Matt in Netlify, Production only - never in this public repo). With no key it does nothing,
 // so deploy previews never send anything to Rooted. The Netlify email to Service@ still goes out either way.
 const ROOTED = process.env.ROOTED_WEBFORM_URL || "https://crm.deeplyrootedhvac.com/api/webform";
