@@ -524,3 +524,5 @@ footer.site{background:#262b32}
  .hh-checks .mb-check.sm{width:20px;height:20px}
  .hh-cta .btn{min-height:42px}
 }
+@media (max-width:640px){.hide-sm{display:none}}
+@media (max-width:640px){.hero .cta-row .btn > span{white-space:nowrap}}

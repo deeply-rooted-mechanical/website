@@ -332,7 +332,7 @@ def buttons(dark=True, kind="all"):
         out.append(f'<a class="btn {sec}" href="/contact?type=quote">{icon("clipboard", 20)} Request a Quote</a>')
         out.append(f'<a class="btn btn-outline{" on-dark" if dark else ""}" href="/rooted-assurance-program">{icon("calendar", 20)} Join Rooted Assurance</a>')
     else:
-        out.append(f'<a class="btn {sec}" href="/contact?type=assessment">{icon("calendar", 20)} Free Equipment Assessment</a>')
+        out.append(f'<a class="btn {sec}" href="/contact?type=assessment">{icon("calendar", 20)} <span>Free <span class="hide-sm">Equipment </span>Assessment</span></a>')
         out.append(f'<a class="btn btn-outline{" on-dark" if dark else ""}" href="/contact?type=quote">{icon("clipboard", 20)} Request a Quote</a>')
     out.append('</div>')
     return "".join(out)
