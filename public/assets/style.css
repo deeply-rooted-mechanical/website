@@ -663,3 +663,35 @@ footer.site{background:#262b32}
  .photo-cards p{font-size:.85rem;margin-bottom:6px}
 }
 @media (min-width:1021px){.hero-home{max-width:760px}}
+
+/* clarity pass round 9 */
+.photo-cards h3{display:flex;align-items:center;gap:6px}
+.photo-cards a:hover h3{text-decoration:underline}
+.photo-cards h3 .ic{color:var(--navy);flex:none}
+@media (max-width:640px){
+ .projects{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}
+ .projects > li{flex:0 0 84%;scroll-snap-align:start}
+}
+@media (min-width:1021px){.hero-home{max-width:900px}}
+
+/* clarity pass round 11: shorter phone page */
+@media (max-width:640px){
+ .photo-cards img{width:88px;min-height:88px}
+ .photo-cards p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .review-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}
+ .review-grid > .review{flex:0 0 86%;scroll-snap-align:start}
+ .where-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+ .where-grid h3{font-size:.95rem;margin-bottom:2px}
+ .where-grid p{font-size:.85rem;margin:0}
+ .cta-band .btn{padding:12px 12px;font-size:.95rem;gap:6px}
+}
+
+/* round 12 */
+.reviews .btn-pair .btn-navy{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.section-head .home-path{margin-top:14px}
+@media (max-width:640px){
+ .photo-cards p{display:block;-webkit-line-clamp:unset;overflow:visible}
+ .trusted ul{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+ .trusted li{flex:0 0 31%;scroll-snap-align:start}
+}
+.rv-leave{margin-top:10px;font-size:.92rem}
