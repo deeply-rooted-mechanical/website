@@ -164,7 +164,7 @@ TRUST = [
     ("shield", "Licensed and insured", f"MI Mechanical Contractor #{LICENSE}"),
     ("building", "90+ projects completed", "Established 2024"),
     ("check", "1-year workmanship guarantee", "Plus manufacturer warranties"),
-    ("clock", "24/7 emergency service", f"Call {PHONE}, press 1"),
+    ("clock", "24/7 emergency service", "Any hour, any day"),
 ]
 
 NAV = [("/", "Home", None),
@@ -247,7 +247,7 @@ def header(path):
             items.append(f'<a href="{h}"{cur}>{t}</a>')
     return f"""<a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap">
-<span class="slogan-mini">Licensed and insured &middot; Serving all of Southeast Michigan</span>
+<span class="slogan-mini">Serving all of Southeast Michigan since 2024</span>
 <a href="tel:{TEL}">{icon("phone", 16)} {PHONE} &middot; Emergency service 24/7</a>
 </div></div>
 <header class="site"><div class="wrap">
@@ -279,11 +279,11 @@ def footer():
 </div>
 <div>
 <h3>Services</h3>
-<ul class="flinks"><li><a href="/commercial">Commercial HVAC</a></li><li><a href="/rtu-replacement">Rooftop unit replacement</a></li><li><a href="/commercial-maintenance">Commercial maintenance</a></li><li><a href="/design-build">Design-build and GCs</a></li><li><a href="/residential">Residential HVAC</a></li><li><a href="/rooted-assurance-program">Home maintenance plans</a></li><li><a href="/blog">Blog</a></li></ul>
+<ul class="flinks"><li><a href="/commercial">Commercial HVAC</a></li><li><a href="/rtu-replacement">Rooftop unit replacement</a></li><li><a href="/commercial-maintenance">Commercial maintenance</a></li><li><a href="/design-build">Design-build and GCs</a></li><li><a href="/residential">Residential HVAC</a></li><li><a href="/rooted-assurance-program">Home maintenance plans</a></li><li><a href="/projects">Featured projects</a></li><li><a href="/blog">Blog</a></li></ul>
 </div>
 <div>
 <h3>Reviews and social</h3>
-<ul class="flinks"><li><a href="{GOOGLE_PROFILE}" rel="noopener"><span data-g="rating">{GOOGLE_RATING}</span> stars, <span data-g="count">{GOOGLE_COUNT}</span> Google reviews</a></li><li><a href="{GOOGLE_REVIEW}" rel="noopener">Leave us a Google review</a></li><li><a href="{FACEBOOK}" rel="noopener">Facebook</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li><li><a href="/projects">Featured projects</a></li></ul>
+<ul class="flinks"><li><a href="{GOOGLE_PROFILE}" rel="noopener"><span data-g="rating">{GOOGLE_RATING}</span> stars, <span data-g="count">{GOOGLE_COUNT}</span> Google reviews</a></li><li><a href="{GOOGLE_REVIEW}" rel="noopener">Leave us a Google review</a></li><li><a href="{FACEBOOK}" rel="noopener">Facebook</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li></ul>
 </div>
 </div>
 <div class="wrap legal"><p>&copy; 2026 {LEGAL}. Heating and cooling for businesses and homes across {AREA}.</p>
@@ -328,11 +328,14 @@ def buttons(dark=True, kind="all"):
     if kind == "plans":  # on the plans page itself: call instead of linking back to the same page
         return (f'<div class="cta-row"><a class="btn {pri}" href="/contact?type=maintenance">{icon("calendar", 20)} Schedule a tune-up</a>'
                 f'<a class="btn btn-outline{" on-dark" if dark else ""}" href="tel:{TEL}">{icon("phone", 20)} Call {PHONE}</a></div>')
+    if kind == "homepage":  # home page: the hero's two actions only, the assessment in gold like the hero
+        return (f'<div class="cta-row"><a class="btn btn-gold" href="/contact?type=assessment">{icon("calendar", 20)} Book a Free Equipment Assessment</a>'
+                f'<a class="btn {sec}" href="/contact?type=service">{icon("wrench", 20)} Request Service</a></div>')
     if kind == "home":   # residential pages: no commercial assessment
         out.append(f'<a class="btn {sec}" href="/contact?type=quote">{icon("clipboard", 20)} Request a Quote</a>')
         out.append(f'<a class="btn btn-outline{" on-dark" if dark else ""}" href="/rooted-assurance-program">{icon("calendar", 20)} Join Rooted Assurance</a>')
     else:
-        out.append(f'<a class="btn {sec}" href="/contact?type=assessment">{icon("calendar", 20)} <span>Free <span class="hide-sm">Equipment </span>Assessment</span></a>')
+        out.append(f'<a class="btn {sec}" href="/contact?type=assessment">{icon("calendar", 20)} Free Equipment Assessment</a>')
         out.append(f'<a class="btn btn-outline{" on-dark" if dark else ""}" href="/contact?type=quote">{icon("clipboard", 20)} Request a Quote</a>')
     out.append('</div>')
     return "".join(out)
@@ -352,8 +355,12 @@ def rating_badge(cls=""):
             f'<span class="stars">{STARS}</span><span class="rating-text"><b><span data-g="rating">{GOOGLE_RATING}</span></b> from <b><span data-g="count">{GOOGLE_COUNT}</span></b> Google reviews</span></a>')
 
 
-def trust_strip():
-    items = "".join(f'<li><span class="t-ic">{icon(ic, 26)}</span><span><b>{t}</b><small>{s}</small></span></li>' for ic, t, s in TRUST)
+def trust_strip(home=False):
+    short = {"Licensed and insured": "Licensed &amp; insured", "90+ projects completed": "90+ projects", "1-year workmanship guarantee": "1-year guarantee"}
+    items = "".join(f'<li><span class="t-ic">{icon(ic, 26)}</span><span><b>' + (f'<span class="hide-sm">{t}</span><span class="show-sm">{short[t]}</span>' if t in short else t) + f'</b><small>{s}</small></span></li>' for ic, t, s in TRUST)
+    if home:  # the home hero already shows the Google rating
+        star = f'<li><span class="t-ic">{icon("clipboard", 26)}</span><span><b>Owner-direct and GC work</b><small>Plan-and-spec and design-build</small></span></li>'
+        return f'<section class="trust" aria-label="Why customers trust us"><div class="wrap"><ul>{items}{star}</ul></div></section>'
     star = (f'<li><span class="t-ic gold">{icon("star", 26)}</span><span><b><span data-g="rating">{GOOGLE_RATING}</span> stars on Google</b>'
             f'<small><span data-g="count">{GOOGLE_COUNT}</span> reviews</small></span></li>')
     return f'<section class="trust" aria-label="Why customers trust us"><div class="wrap"><ul>{items}{star}</ul></div></section>'
@@ -371,13 +378,14 @@ def member_benefits(more=True):
 
 
 def home_plan_band():
-    """Homeowner line at the bottom of the home-page hero (#152 rev, Matt 12/4/2026 6:53 PM): on a phone it shows on the
-    first screen without scrolling; only the check marks are green, everything else keeps the hero's navy/white look."""
+    """Homeowner card at the bottom of the home-page hero (#152; white card, Matt 12/4/2026): one action (Join now);
+    the title links to the plans page. Green only on the check marks."""
     checks = "".join(f'<li>{gcheck("mb-check sm")}{t}</li>' for t in ("2 tune-ups a year", "Priority scheduling", "10% off repairs"))
     return f"""<div class="hero-home" aria-label="Rooted Assurance for homeowners">
-<p class="hh-t"><span class="hh-k">{icon("home", 16)} For homeowners</span><b>Rooted Assurance plans from $295 a year</b></p>
+<p class="hh-t"><span class="hh-k">{icon("home", 16)} For homeowners</span><a class="hh-title" href="/rooted-assurance-program">Rooted Assurance <span class="hide-sm">plans </span>from $295<span class="hide-sm"> a year</span><span class="show-sm">/yr</span></a></p>
 <ul class="hh-checks">{checks}</ul>
-<p class="hh-cta"><a class="btn btn-outline on-dark" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="hh-link" href="/rooted-assurance-program">Compare plans</a></p>
+<p class="hh-cta"><a class="btn" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a></p>
+<p class="hh-repair">Need a home repair instead? <a href="/contact?type=service">Request service</a></p>
 </div>
 """
 
@@ -422,6 +430,10 @@ def values_block(title="Our core values", intro="Everything we do grows out of f
 <ul class="value-list">{items}</ul>
 </div></section>
 """
+
+
+MORE_LABEL = {"/rtu-replacement": "Rooftop unit service", "/commercial-maintenance": "Maintenance agreements", "/design-build": "Design-build",
+              "/commercial": "Commercial HVAC", "/contact?type=service": "Request service"}
 
 
 def photo_cards(cards):
@@ -500,39 +512,32 @@ HOME = f"""<section class="hero" style="--hero:url('/assets/img/rtu-crane.jpg')"
 <div class="hero-copy">
 <p class="hero-slogan">{SLOGAN_HTML}</p>
 <h1>Commercial HVAC you can count on, across Southeast Michigan.</h1>
-<p>Rooftop units, maintenance agreements, design-build, tenant build-outs and 24/7 emergency service for building owners, property managers and general contractors. We serve homeowners across the region as well.</p>
-{buttons(dark=True)}
-{rating_badge("on-dark")}
+<p class="hero-sub">Service, rooftop units, maintenance and design-build for building owners, property managers and GCs.</p>
+<p class="hero-proof"><span class="stars-mini">{icon("star", 16)}{icon("star", 16)}{icon("star", 16)}{icon("star", 16)}{icon("star", 16)}</span> <b><span data-g="rating">{GOOGLE_RATING}</span> on Google</b> <span>(<span data-g="count">{GOOGLE_COUNT}</span> reviews)</span></p>
+<div class="cta-row hero-main"><a class="btn btn-gold hm-assess" href="/contact?type=assessment">{icon("calendar", 20)} Book a Free Equipment Assessment</a><a class="hero-call" href="tel:{TEL}">{icon("phone", 18)} Need service now? Call us</a></div>
+<p class="hero-note">A written condition report on every rooftop unit in your building, at no cost.</p>
 {home_plan_band()}
 </div>
 </div></section>
-{trust_strip()}
+{trust_strip(home=True)}
 
-<section class="video-feature"><div class="wrap video-inner">
-<div class="video-frame"><video controls preload="none" playsinline poster="/assets/video/springfield-poster.jpg" src="/assets/video/springfield-rtu-replacement.mp4" aria-label="Rooftop unit replacement job tour at Springfield Township Library"></video></div>
-<div>
-<h2>See us at work</h2>
-<p>A 90-ton rooftop unit replacement at Springfield Township Library: old units out, new units lifted by crane, set and started up by our crew.</p>
-<a class="btn btn-white" href="/rtu-replacement">{icon("building", 20)} Rooftop unit replacement</a>
-</div>
-</div></section>
 
-<section class="paths"><div class="wrap">
-<a class="path" href="/commercial">{img("rtu-new.jpg", "Crew setting new rooftop units")}<div><h2>For your business</h2><p>RTUs, make-up air and exhaust, boilers, VRF and ductless, ductwork and preventive maintenance agreements. Built for uptime.</p><span class="more">Commercial HVAC {icon("arrow", 18)}</span></div></a>
-<a class="path" href="/residential">{img("furnace.jpg", "New furnace installed by Deeply Rooted Mechanical")}<div><h2>For your home</h2><p>Furnace, air conditioning, boiler and mini split repair and replacement, plus our Rooted Assurance maintenance plans.</p><span class="more">Residential HVAC {icon("arrow", 18)}</span></div></a>
-</div></section>
+
+
 
 <section class="services"><div class="wrap">
-<div class="section-head center"><h2>What we do</h2><p>Heating and cooling, done right the first time.</p></div>
+<div class="section-head center"><h2>What we do</h2><p>Commercial HVAC services, done right the first time.</p></div>
 {photo_cards([
     ("rtu-set.jpg", "Crew setting a new rooftop unit on its curb", "building", "Rooftop unit repair and replacement", "Diagnosis, repair and full RTU changeouts, including crane lifts, curbs and startup.", "/rtu-replacement"),
-    ("service-tech.jpg", "Technicians working inside a rooftop unit", "clipboard", "Maintenance agreements", "Scheduled visits with filters included, priority scheduling, 10% off repairs and a written report after every visit.", "/commercial-maintenance"),
+    ("service-tech.jpg", "Technicians working inside a rooftop unit", "clipboard", "Maintenance agreements", "Twice-yearly or quarterly visits by building, filters included, and a written report on every unit after every visit.", "/commercial-maintenance"),
     ("buildout.jpg", "Crew installing spiral duct on a tenant build-out", "wrench", "Design-build and build-outs", "Mechanical partner for general contractors on new construction and tenant build-outs, from planning to closeout.", "/design-build"),
-    ("ductwork.jpg", "Installer connecting ductwork", "duct", "Ductwork and sheet metal", "Rectangular and spiral duct, exhaust and make-up air, installed clean and on schedule.", None),
-    ("furnace-2.jpg", "Furnace installation", "flame", "Heating and boilers", "Furnace and boiler repair and replacement, plus CSD-1 testing for commercial boilers.", None),
-    ("safety-vest.jpg", "Deeply Rooted Mechanical crew member", "clock", "24/7 emergency service", "No heat, no cooling, or a unit down on a busy day. Call (810) 360-9664 and press 1, any hour.", None),
+    ("ductwork.jpg", "Installer connecting ductwork", "duct", "Ductwork and sheet metal", "Rectangular and spiral duct, exhaust and make-up air, installed clean and on schedule.", "/design-build"),
+    ("furnace-2.jpg", "Furnace installation", "flame", "Heating and boilers", "Furnace and boiler repair and replacement, plus CSD-1 testing for commercial boilers.", "/commercial"),
+    ("safety-vest.jpg", "Deeply Rooted Mechanical crew member", "clock", "24/7 emergency service", "No heat, no cooling, or a unit down on a busy day. We answer any hour, any day.", "/contact?type=service"),
 ])}
+
 </div></section>
+
 
 {projects_section(3)}
 {trusted_by()}
@@ -542,15 +547,15 @@ HOME = f"""<section class="hero" style="--hero:url('/assets/img/rtu-crane.jpg')"
 <div>
 <h2>Free Equipment Assessment</h2>
 <p>For commercial buildings. We walk your rooftop units and mechanical equipment and give you a written condition report for every unit: what is good, what to watch, and what to budget for. No cost and no obligation.</p>
-<a class="btn btn-white" href="/contact?type=assessment">{icon("calendar", 20)} Book your free assessment</a>
+<a class="btn btn-gold" href="/contact?type=assessment">{icon("calendar", 20)} Book a Free Equipment Assessment</a>
 </div>
 </div></section>
 
-{reviews_block(["joe", "andrew", "steven", "kathy", "madeline", "corey"])}
+{reviews_block(["joe", "andrew", "corey", "kathy", "steven", "madeline"], "What our customers say")}
+{where_we_work()}
 {values_block()}
 {team_block()}
-{where_we_work()}
-{cta_band()}
+{cta_band(kind="homepage")}
 """
 
 COMMERCIAL = f"""<section class="page-hero" style="--hero:url('/assets/img/rooftop-units.jpg')"><div class="wrap">
