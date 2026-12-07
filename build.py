@@ -514,7 +514,7 @@ HOME = f"""<section class="hero" style="--hero:url('/assets/img/rtu-crane.jpg')"
 <h1>Commercial HVAC you can count on, across Southeast Michigan.</h1>
 <p class="hero-sub">Service, rooftop unit replacement, maintenance agreements and design-build for building owners, property managers and GCs.</p>
 <p class="hero-proof"><span class="stars-mini">{icon("star", 16)}{icon("star", 16)}{icon("star", 16)}{icon("star", 16)}{icon("star", 16)}</span> <b><span data-g="rating">{GOOGLE_RATING}</span> on Google</b> <span>(<span data-g="count">{GOOGLE_COUNT}</span> reviews)</span></p>
-<div class="cta-row hero-main"><a class="btn btn-gold hm-assess" href="/contact?type=assessment">{icon("calendar", 20)} Book a Free Equipment Assessment</a><a class="hero-call" href="tel:{TEL}">{icon("phone", 18)} Service now? Call {PHONE}</a></div>
+<div class="cta-row hero-main"><a class="btn btn-gold hm-assess" href="/contact?type=assessment">{icon("calendar", 20)} Book a Free Equipment Assessment</a><a class="hero-call" href="/contact?type=service">{icon("wrench", 18)} Request Service</a></div>
 <p class="hero-note">The free assessment: a written condition report on every rooftop unit in your building.</p>
 {home_plan_band()}
 </div>
