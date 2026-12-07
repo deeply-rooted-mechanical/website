@@ -323,7 +323,7 @@ def buttons(dark=True, kind="all"):
     out = ['<div class="cta-row">',
            f'<a class="btn {pri}" href="/contact?type=service">{icon("wrench", 20)} Request Service</a>']
     if kind == "gc":     # general contractors: quote first
-        return (f'<div class="cta-row"><a class="btn {pri}" href="/contact?type=quote">{icon("clipboard", 20)} Send us your project</a>'
+        return (f'<div class="cta-row"><a class="btn {pri}" href="/contact?type=project">{icon("building", 20)} Send us your project</a>'
                 f'<a class="btn btn-outline{" on-dark" if dark else ""}" href="/projects">{icon("building", 20)} Featured projects</a></div>')
     if kind == "plans":  # on the plans page itself: call instead of linking back to the same page
         return (f'<div class="cta-row"><a class="btn {pri}" href="/contact?type=maintenance">{icon("calendar", 20)} Schedule a tune-up</a>'
@@ -588,7 +588,7 @@ COMMERCIAL = f"""<section class="page-hero" style="--hero:url('/assets/img/rooft
 <div>
 <h2>Working with general contractors</h2>
 <p>We bid, build and close out like a partner. Every project is led by a superintendent with 42 years of experience, with clean submittals, coordinated schedules and our own sheet metal and equipment crews.</p>
-<p>Have plans out for bid? Send them through our <a href="/contact?type=quote">quote request</a> (you can attach drawings) or email <a href="mailto:Matt@DeeplyRootedHVAC.com">Matt@DeeplyRootedHVAC.com</a>.</p>
+<p>Have plans out for bid? Send them through our <a href="/contact?type=project">project request</a> (you can attach drawings) or email <a href="mailto:Matt@DeeplyRootedHVAC.com">Matt@DeeplyRootedHVAC.com</a>.</p>
 <a class="btn btn-navy" href="/design-build">{icon("arrow", 18)} Design-build and general contractors</a>
 </div>
 </div></section>
@@ -712,7 +712,7 @@ COMM_PM = f"""<section class="page-hero" style="--hero:url('/assets/img/service-
 DESIGN_BUILD = f"""<section class="page-hero" style="--hero:url('/assets/img/buildout.jpg')"><div class="wrap">
 <h1>Design-build mechanical for general contractors and owners</h1>
 <p>Design-build and plan and spec HVAC for new buildings, additions and tenant build-outs. We find the savings in design, before they turn into change orders.</p>
-<div class="cta-row"><a class="btn btn-white" href="/contact?type=quote">{icon("clipboard", 20)} Send us your project</a><a class="btn btn-outline on-dark" href="/projects">{icon("building", 20)} Featured projects</a></div>
+<div class="cta-row"><a class="btn btn-white" href="/contact?type=project">{icon("building", 20)} Send us your project</a><a class="btn btn-outline on-dark" href="/projects">{icon("building", 20)} Featured projects</a></div>
 </div></section>
 {trust_strip()}
 {trusted_by()}
@@ -734,7 +734,7 @@ DESIGN_BUILD = f"""<section class="page-hero" style="--hero:url('/assets/img/bui
 <div>
 <h2>Projects we build</h2>
 <p>Offices and tenant build-outs, churches, retail, recreation facilities, schools, manufacturing and government buildings. Project sizes run from small build-outs to $500K+ equipment replacements and new buildings.</p>
-<p>Send bid invitations and drawings through our <a href="/contact?type=quote">quote request</a>, where you can attach plans, or email <a href="mailto:Matt@DeeplyRootedHVAC.com">Matt@DeeplyRootedHVAC.com</a>.</p>
+<p>Send bid invitations and drawings through our <a href="/contact?type=project">project request</a>, where you can attach plans, or email <a href="mailto:Matt@DeeplyRootedHVAC.com">Matt@DeeplyRootedHVAC.com</a>.</p>
 <ul class="checks">
 <li>{icon("check", 20)} Michigan Mechanical Contractor License #{LICENSE}</li>
 <li>{icon("check", 20)} Certificate of insurance and W-9 on request</li>
@@ -939,7 +939,8 @@ CONTACT = f"""<section class="page-hero short" style="--hero:url('/assets/img/se
 <div class="choices">
 <label class="choice"><input type="radio" name="request_type" value="Service call" required><span>{icon("wrench", 22)} Service call<small>Something isn't working</small></span></label>
 <label class="choice"><input type="radio" name="request_type" value="Free Equipment Assessment"><span>{icon("calendar", 22)} Free Equipment Assessment<small>For commercial buildings</small></span></label>
-<label class="choice"><input type="radio" name="request_type" value="Quote"><span>{icon("clipboard", 22)} Quote or bid<small>New system, replacement or project</small></span></label>
+<label class="choice"><input type="radio" name="request_type" value="Quote"><span>{icon("clipboard", 22)} Quote or install<small>Replace or add equipment</small></span></label>
+<label class="choice"><input type="radio" name="request_type" value="Build-out / new construction"><span>{icon("building", 22)} Build-out or new construction<small>Plans, design-build or engineering</small></span></label>
 <label class="choice"><input type="radio" name="request_type" value="Maintenance / tune-up"><span>{icon("check", 22)} Maintenance<small>Tune-up or maintenance plan</small></span></label>
 </div>
 </fieldset>

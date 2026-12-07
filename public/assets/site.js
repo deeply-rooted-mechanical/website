@@ -14,9 +14,11 @@ document.documentElement.classList.add("js");
 (function () {
   var f = document.querySelector('form[name="service-request"]');
   if (!f) return;
-  var map = { service: "Service call", assessment: "Free Equipment Assessment", quote: "Quote", maintenance: "Maintenance / tune-up" };
+  var P = "Build-out / new construction"; // Rooted change list #125: a project request goes to Matt (bid board), not the service team
+  var map = { service: "Service call", assessment: "Free Equipment Assessment", quote: "Quote", maintenance: "Maintenance / tune-up", project: P };
   var titles = { "Service call": "Request service", "Free Equipment Assessment": "Book a Free Equipment Assessment",
-                 "Quote": "Request a quote", "Maintenance / tune-up": "Maintenance and tune-ups" };
+                 "Quote": "Request a quote or install", "Maintenance / tune-up": "Maintenance and tune-ups" };
+  titles[P] = "Send us your project";
   var title = document.getElementById("formTitle"), sub = document.getElementById("formSub"),
       desc = document.getElementById("formDesc"), dl = document.getElementById("descLabel");
   var copy = {
@@ -25,18 +27,20 @@ document.documentElement.classList.add("js");
     "Quote": ["Tell us about the project. Attach drawings or photos if you have them, and we will follow up with questions or a price.", "Describe the project", "For example: replace two 10-ton rooftop units, or a 6,000 SF office build-out"],
     "Maintenance / tune-up": ["We schedule the visits so you never have to remember.", "What equipment do you have?", "For example: furnace and central air, or 6 rooftop units"]
   };
+  copy[P] = ["Build-outs, new construction and design-build. Attach your plans if you have them - our owner, Matt Pastor, reviews every project himself.", "Tell us about the project", "For example: 1,200 SF nail salon build-out, plans attached, landlord requires a new rooftop unit"];
   function sync() {
     var t = f.querySelector('input[name="request_type"]:checked');
     var p = f.querySelector('input[name="property_type"]:checked');
     var tv = t ? t.value : "", pv = p ? p.value : "";
-    f.classList.toggle("show-plans", tv === "Quote" || tv === "Free Equipment Assessment");
+    var big = tv === "Quote" || tv === P || tv === "Free Equipment Assessment";
+    f.classList.toggle("show-plans", big);
     f.classList.toggle("show-commercial", pv === "Commercial");
     if (title && titles[tv]) title.textContent = titles[tv];
     var al = document.getElementById("addrLabel"), st = document.getElementById("submitText");
-    if (al) al.textContent = (tv === "Quote" || tv === "Free Equipment Assessment") ? "Project or building address" : "Service address";
+    if (al) al.textContent = big ? "Project or building address" : "Service address";
     var em = f.querySelector('input[name="email"]'), emo = em && em.parentNode.querySelector(".opt");
-    if (em) { var need = tv === "Quote" || tv === "Free Equipment Assessment"; em.required = need; if (emo) emo.textContent = need ? "(so we can send your quote or report)" : "(optional)"; }
-    if (st) st.textContent = tv === "Quote" ? "Send project details" : tv === "Free Equipment Assessment" ? "Book my assessment" : "Send request";
+    if (em) { var need = big; em.required = need; if (emo) emo.textContent = need ? (tv === P ? "(so Matt can reply about your plans)" : "(so we can send your quote or report)") : "(optional)"; }
+    if (st) st.textContent = tv === P ? "Send my project" : tv === "Quote" ? "Send project details" : tv === "Free Equipment Assessment" ? "Book my assessment" : "Send request";
     if (copy[tv]) { if (sub) sub.textContent = copy[tv][0]; if (dl) dl.textContent = copy[tv][1]; if (desc) desc.placeholder = copy[tv][2]; }
   }
   var t = new URLSearchParams(location.search).get("type");
@@ -49,7 +53,7 @@ document.documentElement.classList.add("js");
     }
   }
   var hero = document.querySelector(".page-hero");
-  var heroImg = { "Quote": "rtu-crane.jpg", "Free Equipment Assessment": "exhaust-fan.jpg" };
+  var heroImg = { "Quote": "rtu-crane.jpg", "Free Equipment Assessment": "exhaust-fan.jpg" }; heroImg[P] = "buildout.jpg";
   var _sync = sync;
   sync = function () {
     _sync();
