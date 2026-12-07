@@ -17,7 +17,7 @@ document.documentElement.classList.add("js");
   var P = "Build-out / new construction"; // Rooted change list #125: a project request goes to Matt (bid board), not the service team
   var map = { service: "Service call", assessment: "Free Equipment Assessment", quote: "Quote", maintenance: "Maintenance / tune-up", project: P };
   var titles = { "Service call": "Request service", "Free Equipment Assessment": "Book a Free Equipment Assessment",
-                 "Quote": "Request a quote", "Maintenance / tune-up": "Maintenance and tune-ups" };
+                 "Quote": "Request a quote or install", "Maintenance / tune-up": "Maintenance and tune-ups" };
   titles[P] = "Send us your project";
   var title = document.getElementById("formTitle"), sub = document.getElementById("formSub"),
       desc = document.getElementById("formDesc"), dl = document.getElementById("descLabel");

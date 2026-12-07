@@ -939,7 +939,7 @@ CONTACT = f"""<section class="page-hero short" style="--hero:url('/assets/img/se
 <div class="choices">
 <label class="choice"><input type="radio" name="request_type" value="Service call" required><span>{icon("wrench", 22)} Service call<small>Something isn't working</small></span></label>
 <label class="choice"><input type="radio" name="request_type" value="Free Equipment Assessment"><span>{icon("calendar", 22)} Free Equipment Assessment<small>For commercial buildings</small></span></label>
-<label class="choice"><input type="radio" name="request_type" value="Quote"><span>{icon("clipboard", 22)} Quote<small>Replace or add equipment</small></span></label>
+<label class="choice"><input type="radio" name="request_type" value="Quote"><span>{icon("clipboard", 22)} Quote or install<small>Replace or add equipment</small></span></label>
 <label class="choice"><input type="radio" name="request_type" value="Build-out / new construction"><span>{icon("building", 22)} Build-out or new construction<small>Plans, design-build or engineering</small></span></label>
 <label class="choice"><input type="radio" name="request_type" value="Maintenance / tune-up"><span>{icon("check", 22)} Maintenance<small>Tune-up or maintenance plan</small></span></label>
 </div>
