@@ -695,3 +695,10 @@ footer.site{background:#262b32}
  .trusted li{flex:0 0 31%;scroll-snap-align:start}
 }
 .rv-leave{margin-top:10px;font-size:.92rem}
+
+/* Rooted change list #174: homeowner picked Free Equipment Assessment - show the plan and Join instead of the form */
+.home-plan{border:1px solid #d7dde6;border-left:4px solid #1f3a5f;background:#f5f7fa;border-radius:8px;padding:14px 16px;margin:8px 0 16px;line-height:1.5}
+.home-plan[hidden]{display:none}
+.home-plan-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.home-assess > label, .home-assess > .grid2, .home-assess > .grid3, .home-assess > .sms, .home-assess > p.small{display:none}
+.js .home-assess .for-plans,.js .home-assess .for-commercial{display:none}

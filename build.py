@@ -950,6 +950,9 @@ CONTACT = f"""<section class="page-hero short" style="--hero:url('/assets/img/se
 <label class="pill"><input type="radio" name="property_type" value="Residential"> Home</label>
 </fieldset>
 
+<div class="home-plan" id="homePlan" hidden><b>For homes, there's nothing to assess or price.</b> Our Rooted Assurance plan is already set - two tune-ups a year, priority scheduling and 10% off parts and labor, from $295/yr. Join online in a couple of minutes.
+<span class="home-plan-btns"><a class="btn btn-navy" href="{JOIN_URL}">{icon("check", 20)} Join now</a> <a class="btn btn-outline" href="/contact?type=service">{icon("wrench", 20)} Something not working? Request service</a></span></div>
+
 <label><span id="descLabel">What's going on?</span><textarea id="formDesc" name="description" rows="4" required placeholder="Tell us about the equipment, the problem or the project"></textarea></label>
 
 <div class="grid2">
