@@ -42,7 +42,7 @@ document.documentElement.classList.add("js");
     if (em) { var need = big; em.required = need; if (emo) emo.textContent = need ? (tv === P ? "(so Matt can reply about your plans)" : "(so we can send your quote or report)") : "(optional)"; }
     if (st) st.textContent = tv === P ? "Send my project" : tv === "Quote" ? "Send project details" : tv === "Free Equipment Assessment" ? "Book my assessment" : "Send request";
     if (copy[tv]) { if (sub) sub.textContent = copy[tv][0]; if (dl) dl.textContent = copy[tv][1]; if (desc) desc.placeholder = copy[tv][2]; }
-    // Rooted change list #172 (Matt 12/8/2026): homeowners don't book a Free Equipment Assessment - their plan is already priced, so they join online instead
+    // Rooted change list #174 (Matt 12/8/2026): homeowners don't book a Free Equipment Assessment - their plan is already priced, so they join online instead
     var home = tv === "Free Equipment Assessment" && pv === "Residential", hp = document.getElementById("homePlan"), sb = f.querySelector('button[type="submit"]');
     if (hp) hp.hidden = !home; if (sb) { sb.disabled = home; sb.style.display = home ? "none" : ""; }
     f.classList.toggle("home-assess", home);
