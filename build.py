@@ -79,9 +79,10 @@ STARS = "".join(icon("star", 22) for _ in range(5))
 # Sign-ups run through Rooted (change list #104, 12/3/2026): one Join form for every plan; Rooted invoices the year and books the first visit once it is paid.
 JOIN_URL = "https://crm.deeplyrootedhvac.com/api/plan/join"
 
-# #178 (Matt 12/9/2026): plan prices live in Rooted's price table (Members & renewals > Plan prices). These are only the fallback typed into the pages;
+# #178 (Matt 12/9/2026): plan prices live in Rooted's price table (Members & renewals > Plan prices). These are only the fallback typed into the pages
+# (shown only if Rooted can't be reached); search descriptions carry no prices, so nothing goes stale when the table changes;
 # assets/site.js swaps in the live prices from /api/plan-prices (netlify/functions/plan-prices.mjs reads Rooted's GET /api/plan/prices).
-PLAN_PRICES = {"furnace_ac": 395, "minisplit": 195, "boiler": 495}
+PLAN_PRICES = {"furnace_ac": 495, "minisplit": 295, "boiler": 595}  # today's prices (Matt 12/9 4:02 PM: the cut waits for the marketing push)
 PLAN_FROM = min(PLAN_PRICES.values())
 def pp(key):  # a price that updates itself from Rooted
     v = PLAN_FROM if key == "from" else PLAN_PRICES[key]
@@ -1177,9 +1178,9 @@ PAGES = [
      "Home heating and cooling repair, replacement and maintenance across Southeast Michigan. Honest options, clean work, 24/7 emergency service.", RESIDENTIAL,
      [service_schema("Residential HVAC service", "Furnace, air conditioning, boiler and mini split repair, replacement and maintenance.", "/residential")]),
     ("/maintenance", "maintenance/index.html", f"HVAC Maintenance Plans for Businesses and Homes | {P}",
-     f"Commercial maintenance agreements and Rooted Assurance home plans from ${PLAN_FROM} a year: tune-ups, priority scheduling and 10% off repairs.", MAINT_PAGE, []),
+     "Commercial maintenance agreements and Rooted Assurance home plans: tune-ups, priority scheduling and 10% off repairs.", MAINT_PAGE, []),
     ("/rooted-assurance-program", "rooted-assurance-program/index.html", f"Rooted Assurance Home HVAC Maintenance Plans | {P}",
-     f"Two tune-ups a year, priority scheduling and 10% off parts and labor. Furnace and AC ${PLAN_PRICES['furnace_ac']}, mini split ${PLAN_PRICES['minisplit']}, boiler ${PLAN_PRICES['boiler']} per year.", PLANS_PAGE, []),
+     "Two tune-ups a year, priority scheduling and 10% off parts and labor. Plans for furnace and AC, ductless mini split and boiler systems. Join online.", PLANS_PAGE, []),
     ("/about-us", "about-us/index.html", f"About Us | {P}, Brighton, MI",
      "A faith-driven heating and cooling contractor in Brighton serving Southeast Michigan. Our owner's story, core values and team.", ABOUT, [faq_schema(ABOUT_FAQ)]),
     ("/contact", "contact/index.html", f"Request Service, an Assessment or a Quote | {P}",
