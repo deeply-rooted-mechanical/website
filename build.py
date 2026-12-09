@@ -79,20 +79,29 @@ STARS = "".join(icon("star", 22) for _ in range(5))
 # Sign-ups run through Rooted (change list #104, 12/3/2026): one Join form for every plan; Rooted invoices the year and books the first visit once it is paid.
 JOIN_URL = "https://crm.deeplyrootedhvac.com/api/plan/join"
 
+# #178 (Matt 12/9/2026): plan prices live in Rooted's price table (Members & renewals > Plan prices). These are only the fallback typed into the pages
+# (shown only if Rooted can't be reached); search descriptions carry no prices, so nothing goes stale when the table changes;
+# assets/site.js swaps in the live prices from /api/plan-prices (netlify/functions/plan-prices.mjs reads Rooted's GET /api/plan/prices).
+PLAN_PRICES = {"furnace_ac": 495, "minisplit": 295, "boiler": 595}  # today's prices (Matt 12/9 4:02 PM: the cut waits for the marketing push)
+PLAN_FROM = min(PLAN_PRICES.values())
+def pp(key):  # a price that updates itself from Rooted
+    v = PLAN_FROM if key == "from" else PLAN_PRICES[key]
+    return f'<span data-pp="{key}">${v:,}</span>'
+
 PLANS = [
-    ("Furnace and AC", "$495", JOIN_URL + "?plan=furnace_ac",
+    ("Furnace and AC", "furnace_ac", JOIN_URL + "?plan=furnace_ac",
      "For homes with a furnace and central air conditioning.",
      ["Spring visit: your air conditioner checked and tuned before cooling season",
       "Fall visit: your furnace checked and tuned before heating season",
       "Priority scheduling when something goes wrong",
       "10% off parts and labor, plus reduced emergency visit premiums"]),
-    ("Ductless Mini Split", "$295", JOIN_URL + "?plan=minisplit",
+    ("Ductless Mini Split", "minisplit", JOIN_URL + "?plan=minisplit",
      "For homes heated and cooled by a ductless mini split.",
      ["Spring and fall visits to clean, check and tune your system",
       "Heating and cooling performance checked each season",
       "Priority scheduling when something goes wrong",
       "10% off parts and labor, plus reduced emergency visit premiums"]),
-    ("Boiler", "$595", JOIN_URL + "?plan=boiler",
+    ("Boiler", "boiler", JOIN_URL + "?plan=boiler",
      "For homes with boiler or radiant heat.",
      ["Two visits a year to check and tune your boiler",
       "Safety and performance checked before heating season",
@@ -382,7 +391,7 @@ def home_plan_band():
     the title links to the plans page. Green only on the check marks."""
     checks = "".join(f'<li>{gcheck("mb-check sm")}{t}</li>' for t in ("2 tune-ups a year", "Priority scheduling", "10% off repairs"))
     return f"""<div class="hero-home" aria-label="Rooted Assurance for homeowners">
-<p class="hh-t"><span class="hh-k">{icon("home", 16)} For homeowners</span><a class="hh-title" href="/rooted-assurance-program">Rooted Assurance plans from $295<span class="hide-sm"> a year</span><span class="show-sm">/yr</span></a></p>
+<p class="hh-t"><span class="hh-k">{icon("home", 16)} For homeowners</span><a class="hh-title" href="/rooted-assurance-program">Rooted Assurance plans from {pp("from")}<span class="hide-sm"> a year</span><span class="show-sm">/yr</span></a></p>
 <ul class="hh-checks">{checks}</ul>
 <p class="hh-cta"><a class="btn" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a></p>
 </div>
@@ -794,7 +803,7 @@ RESIDENTIAL = f"""<section class="page-hero dim" style="--hero:url('/assets/img/
 {img("safety-vest.jpg", "Deeply Rooted Mechanical team member")}
 <div>
 <h2>Rooted Assurance Program</h2>
-<p>Home maintenance plans from $295 a year.</p>
+<p>Home maintenance plans from {pp("from")} a year.</p>
 <ul class="hb-checks on-dark">{"".join(f'<li>{gcheck("mb-check sm")}{e(t)}</li>' for t, _ in MEMBER_PRIMARY)}</ul>
 <div class="cta-row"><a class="btn btn-white" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="btn btn-outline on-dark" href="/rooted-assurance-program">{icon("calendar", 20)} See the plans</a></div>
 </div>
@@ -808,7 +817,7 @@ def plan_cards():
     out = []
     for n, p, url, who, items in PLANS:
         lis = "".join(f"<li>{icon('check', 18)} {e(i)}</li>" for i in items)
-        out.append(f'<div class="plan"><h3>{e(n)}</h3><p class="price">{p}<span> per year</span></p>'
+        out.append(f'<div class="plan"><h3>{e(n)}</h3><p class="price">{pp(p)}<span> per year</span></p>'
                    f'<p class="who">{e(who)}</p><ul class="plan-list">{lis}</ul>'
                    f'<a class="btn btn-navy" href="{url}" rel="noopener">Join the {e(n)} plan</a></div>')
     return "".join(out)
@@ -857,7 +866,7 @@ MAINT_PAGE = f"""<section class="page-hero dim" style="--hero:url('/assets/img/s
 <div class="ch-body">
 <p class="ch-k">{icon("home", 18)} For your home</p>
 <h2>Rooted Assurance plans</h2>
-<p>Furnace and AC, ductless mini split or boiler. From $295 a year.</p>
+<p>Furnace and AC, ductless mini split or boiler. From {pp("from")} a year.</p>
 <ul class="hb-checks col">{"".join(f'<li>{gcheck("mb-check sm")}{e(t)}</li>' for t, _ in MEMBER_PRIMARY)}</ul>
 <div class="cta-row"><a class="btn btn-navy" href="{JOIN_URL}" rel="noopener">Join now {icon("arrow", 18)}</a><a class="btn btn-outline" href="/rooted-assurance-program">See the plans</a></div>
 </div></div>
@@ -950,7 +959,7 @@ CONTACT = f"""<section class="page-hero short" style="--hero:url('/assets/img/se
 <label class="pill"><input type="radio" name="property_type" value="Residential"> Home</label>
 </fieldset>
 
-<div class="home-plan" id="homePlan" hidden><b>For homes, there's nothing to assess or price.</b> Our Rooted Assurance plan is already set - two tune-ups a year, priority scheduling and 10% off parts and labor, from $295/yr. Join online in a couple of minutes.
+<div class="home-plan" id="homePlan" hidden><b>For homes, there's nothing to assess or price.</b> Our Rooted Assurance plan is already set - two tune-ups a year, priority scheduling and 10% off parts and labor, from {pp("from")}/yr. Join online in a couple of minutes.
 <span class="home-plan-btns"><a class="btn btn-navy" href="{JOIN_URL}">{icon("check", 20)} Join now</a> <a class="btn btn-outline" href="/contact?type=service">{icon("wrench", 20)} Something not working? Request service</a></span></div>
 
 <label><span id="descLabel">What's going on?</span><textarea id="formDesc" name="description" rows="4" required placeholder="Tell us about the equipment, the problem or the project"></textarea></label>
@@ -1169,9 +1178,9 @@ PAGES = [
      "Home heating and cooling repair, replacement and maintenance across Southeast Michigan. Honest options, clean work, 24/7 emergency service.", RESIDENTIAL,
      [service_schema("Residential HVAC service", "Furnace, air conditioning, boiler and mini split repair, replacement and maintenance.", "/residential")]),
     ("/maintenance", "maintenance/index.html", f"HVAC Maintenance Plans for Businesses and Homes | {P}",
-     "Commercial maintenance agreements and Rooted Assurance home plans from $295 a year: tune-ups, priority scheduling and 10% off repairs.", MAINT_PAGE, []),
+     "Commercial maintenance agreements and Rooted Assurance home plans: tune-ups, priority scheduling and 10% off repairs.", MAINT_PAGE, []),
     ("/rooted-assurance-program", "rooted-assurance-program/index.html", f"Rooted Assurance Home HVAC Maintenance Plans | {P}",
-     "Two tune-ups a year, priority scheduling and 10% off parts and labor. Furnace and AC $495, mini split $295, boiler $595 per year.", PLANS_PAGE, []),
+     "Two tune-ups a year, priority scheduling and 10% off parts and labor. Plans for furnace and AC, ductless mini split and boiler systems. Join online.", PLANS_PAGE, []),
     ("/about-us", "about-us/index.html", f"About Us | {P}, Brighton, MI",
      "A faith-driven heating and cooling contractor in Brighton serving Southeast Michigan. Our owner's story, core values and team.", ABOUT, [faq_schema(ABOUT_FAQ)]),
     ("/contact", "contact/index.html", f"Request Service, an Assessment or a Quote | {P}",

@@ -83,3 +83,17 @@ document.documentElement.classList.add("js");
     });
   }).catch(function () {});
 })();
+
+// #178 (Matt 12/9/2026): live Rooted Assurance prices from Rooted's price table (Netlify function, cached 10 min).
+// The prices typed into the page by build.py stay as the fallback if the lookup fails.
+(function () {
+  var els = document.querySelectorAll("[data-pp]");
+  if (!els.length || !window.fetch) return;
+  fetch("/api/plan-prices").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.prices) return;
+    els.forEach(function (el) {
+      var k = el.getAttribute("data-pp"), v = k === "from" ? d.from : d.prices[k];
+      if (v > 0) el.textContent = "$" + Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    });
+  }).catch(function () {});
+})();
