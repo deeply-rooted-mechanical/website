@@ -830,6 +830,7 @@ PLANS_PAGE = f"""<section class="page-hero dim" style="--hero:url('/assets/img/f
 <div class="section-head center"><h2>Choose your plan</h2><p>Paid once a year - card or bank on file renews automatically (card payments add a 3% processing fee; bank is free), or we send you an invoice. We book your first visit as soon as it is paid. Questions? Call <a class="nw" href="tel:{TEL}">{PHONE}</a>.</p></div>
 <div class="plan-grid">{plan_cards()}</div>
 <p class="note center">Have more than one system? Pick any plan - you can add the others on the sign-up page.</p>
+<p class="note center small">Not included: humidifier pads and electronic air cleaner media / cells. If your system needs one, your technician replaces it at the visit for $75 per pad and $200 per air cleaner - only with your OK.</p>
 <p class="note center">Have a business? See our <a href="/commercial-maintenance">commercial maintenance agreements</a>.</p>
 </div></section>
 {reviews_block(["laura", "anthony", "kathy"], "What homeowners say")}
