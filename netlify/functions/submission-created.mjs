@@ -19,7 +19,7 @@ export default async (req) => {
   const out = {
     submissionId: p.id || "", request_type: d.request_type, property_type: d.property_type, description: d.description,
     first_name: d.first_name, last_name: d.last_name, phone: d.phone, email: d.email, company: d.company,
-    street: d.street, city: d.city, zip: d.zip, urgency: d.urgency, preferred_day: d.preferred_day, preferred_time: d.preferred_time,
+    street: d.street, city: d.city, zip: d.zip, urgency: d.urgency, preferred_date: d.preferred_date, preferred_day: d.preferred_day, preferred_time: d.preferred_time, site_notes: d.site_notes, // #210
     preferred_contact: d.preferred_contact, sms_consent_service: d.sms_consent_service, sms_consent_marketing: d.sms_consent_marketing,
     attachment_url, source: d.source || "Website",
   };

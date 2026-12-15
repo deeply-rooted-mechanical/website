@@ -968,12 +968,15 @@ CONTACT = f"""<section class="page-hero short" style="--hero:url('/assets/img/se
 </div>
 
 <div class="grid3">
-<label>How soon? <span class="opt">(optional)</span><select name="urgency"><option value="">Choose</option><option>Emergency: no heat or no cooling</option><option>In the next few days</option><option>Flexible</option></select></label>
-<label>Preferred day <span class="opt">(optional)</span><select name="preferred_day"><option value="">Any day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></label>
+<label>How soon?<select name="urgency" required><option value="">Choose</option><option>Emergency - no heat or no cooling (today)</option><option>Tomorrow</option><option>Within 2-3 days</option><option>This week</option><option>Flexible - next opening</option></select></label>
+<label>Preferred date <span class="opt">(optional)</span><input type="date" name="preferred_date" id="prefDate"></label>
 <label>Preferred time <span class="opt">(optional)</span><select name="preferred_time"><option value="">Any time</option><option>Morning (7 to 11)</option><option>Midday (11 to 2)</option><option>Afternoon (2 to 4:30)</option></select></label>
 </div>
+<p class="small when-note">We'll confirm your time by phone or text.</p>
 
 <label class="for-plans">Drawings or photos <span class="opt">(optional, PDF or image, up to 8 MB)</span><input type="file" name="attachment" accept=".pdf,image/*"></label>
+
+<label>Anything else we should know? <span class="opt">(optional)</span><textarea name="site_notes" rows="3" maxlength="1000" placeholder="Gate code, which door to use, where the unit is, a site contact, a PO number, pets"></textarea></label>
 
 <label>Best way to reach you
 <select name="preferred_contact"><option>Phone call</option><option>Text</option><option>Email</option></select></label>

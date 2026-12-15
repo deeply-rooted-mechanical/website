@@ -263,6 +263,7 @@ footer .legal a{display:inline-block;padding:8px 0}
 .request-form input[type=file]{padding:10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+.when-note{margin:-6px 0 14px}
 .span2{grid-column:span 2}
 .js .for-commercial,.js .for-plans{display:none}
 .js .show-commercial .for-commercial,.js .show-plans .for-plans{display:block}
