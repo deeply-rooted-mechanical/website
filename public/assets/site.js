@@ -68,6 +68,10 @@ document.documentElement.classList.add("js");
   };
   f.addEventListener("change", sync);
   sync();
+  // Rooted change list #210 (Matt 12/15/2026): a real preferred date - today through one year out
+  var pd = document.getElementById("prefDate");
+  if (pd) { var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    var now = new Date(), yr = new Date(now.getTime() + 365 * 864e5); pd.min = iso(now); pd.max = iso(yr); }
 })();
 
 // Live Google rating + review count (Netlify function, cached daily).
