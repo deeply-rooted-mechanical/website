@@ -32,8 +32,8 @@ A common rule of thumb in the trade: if a repair costs more than about half the 
 
 New rooftop units are moving to lower-impact refrigerants such as R-454B and R-32 under the EPA's rules for the AIM Act. Two facts are worth knowing:
 
-1. If your existing unit runs on R-410A, you can keep using it and keep repairing it. The rules restrict new equipment, not the service of existing systems.
-2. In May 2026 the EPA removed the installation deadline for qualifying residential and light-commercial R-410A equipment built before 2025, so some older-refrigerant equipment is still being sold.
+- If your existing unit runs on R-410A, you can keep using it and keep repairing it. The rules restrict new equipment, not the service of existing systems.
+- In May 2026 the EPA removed the installation deadline for qualifying residential and light-commercial R-410A equipment built before 2025, so some older-refrigerant equipment is still being sold.
 
 When we replace a unit, the new equipment uses a current low-GWP refrigerant such as R-454B, R-454A or R-32. A new unit should serve your building for the next fifteen years or more, and buying into a refrigerant that is being phased down works against that. Industry groups have also warned that the rule change is likely to push refrigerant prices, and service costs, higher.
 
@@ -43,10 +43,10 @@ The most expensive way to replace a rooftop unit is in an emergency. You lose co
 
 A simple plan works for most buildings:
 
-1. List every unit on the roof with its age (the manufacture date is usually on the nameplate or in the serial number) and its service history.
-2. Flag anything near or past 15 years, or with a history of major repairs.
-3. Spread replacements across budget years, oldest and worst first.
-4. Keep the rest on a maintenance agreement so they reach their full life.
+- List every unit on the roof with its age (the manufacture date is usually on the nameplate or in the serial number) and its service history.
+- Flag anything near or past 15 years, or with a history of major repairs.
+- Spread replacements across budget years, oldest and worst first.
+- Keep the rest on a maintenance agreement so they reach their full life.
 
 ## Rebates worth checking
 
