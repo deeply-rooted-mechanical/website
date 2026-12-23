@@ -934,6 +934,7 @@ CONTACT = f"""<section class="page-hero short" style="--hero:url('/assets/img/se
 <form name="service-request" method="POST" action="/thanks" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company_website" class="request-form">
 <input type="hidden" name="form-name" value="service-request">
 <input type="hidden" name="source" value="Website">
+<input type="hidden" name="ref" value="">
 <p class="hp"><label>Leave this empty <input name="company_website"></label></p>
 
 <fieldset><legend>What do you need?</legend>
@@ -977,6 +978,8 @@ CONTACT = f"""<section class="page-hero short" style="--hero:url('/assets/img/se
 <label class="for-plans">Drawings or photos <span class="opt">(optional, PDF or image, up to 8 MB)</span><input type="file" name="attachment" accept=".pdf,image/*"></label>
 
 <label>Anything else we should know? <span class="opt">(optional)</span><textarea name="site_notes" rows="3" maxlength="1000" placeholder="Gate code, which door to use, where the unit is, a site contact, a PO number, pets"></textarea></label>
+
+<label>Did someone refer you? <span class="opt">(optional)</span><input name="referred_by" maxlength="80" autocomplete="off" placeholder="Their name"></label>
 
 <label>Best way to reach you
 <select name="preferred_contact"><option>Phone call</option><option>Text</option><option>Email</option></select></label>
@@ -1201,6 +1204,8 @@ REDIRECTS = """# Old addresses from the previous site keep their rankings
 /membership                            /rooted-assurance-program/   301
 /deeplyrootedhvac.com/privacy-policy   /privacy-policy/             301
 /deeplyrootedhvac.com/terms-of-service /terms-of-service/           301
+# Personal referral links (Rooted change list #236, 12/22/2026): deeplyrootedhvac.com/r/ethan
+/r/:who                                /?ref=:who                  302
 """
 
 

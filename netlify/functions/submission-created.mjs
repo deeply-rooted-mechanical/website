@@ -22,6 +22,7 @@ export default async (req) => {
     street: d.street, city: d.city, zip: d.zip, urgency: d.urgency, preferred_date: d.preferred_date, preferred_day: d.preferred_day, preferred_time: d.preferred_time, site_notes: d.site_notes, // #210
     preferred_contact: d.preferred_contact, sms_consent_service: d.sms_consent_service, sms_consent_marketing: d.sms_consent_marketing,
     attachment_url, source: d.source || "Website",
+    referred_by: d.referred_by, ref: d.ref, // Rooted change list #236
   };
   // one retry - a lost request means a missed customer
   for (let i = 0; i < 2; i++) {

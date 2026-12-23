@@ -6,3 +6,5 @@
 /membership                            /rooted-assurance-program/   301
 /deeplyrootedhvac.com/privacy-policy   /privacy-policy/             301
 /deeplyrootedhvac.com/terms-of-service /terms-of-service/           301
+# Personal referral links (Rooted change list #236, 12/22/2026): deeplyrootedhvac.com/r/ethan
+/r/:who                                /?ref=:who                  302
