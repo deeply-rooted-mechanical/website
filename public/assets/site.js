@@ -74,6 +74,27 @@ document.documentElement.classList.add("js");
     var now = new Date(), yr = new Date(now.getTime() + 365 * 864e5); pd.min = iso(now); pd.max = iso(yr); }
 })();
 
+// Personal referral links (Rooted change list #236, Matt 12/22/2026): /r/ethan lands here with ?ref=ethan. The first name is remembered on this device for 90 days,
+// so the request form and the plan Join page can say who sent them. Rooted decides what it means - a made-up name does nothing there.
+(function () {
+  var KEY = "drm_ref", clean = function (v) { v = String(v || "").toLowerCase(); return /^[a-z][a-z-]{1,29}$/.test(v) ? v : ""; };
+  var code = clean(new URLSearchParams(location.search).get("ref"));
+  try {
+    if (code) localStorage.setItem(KEY, JSON.stringify({ code: code, at: Date.now() }));
+    else { var o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o && Date.now() - o.at < 90 * 864e5) code = clean(o.code); }
+  } catch (e) {}
+  if (!code) return;
+  var f = document.querySelector('form[name="service-request"]');
+  if (f) {
+    var h = f.querySelector('input[name="ref"]'), n = f.querySelector('input[name="referred_by"]');
+    if (h) h.value = code;
+    if (n && !n.value) n.value = code.charAt(0).toUpperCase() + code.slice(1);
+  }
+  document.querySelectorAll('a[href^="https://crm.deeplyrootedhvac.com/api/plan/join"]').forEach(function (a) {
+    a.href += (a.href.indexOf("?") < 0 ? "?" : "&") + "ref=" + encodeURIComponent(code);
+  });
+})();
+
 // Live Google rating + review count (Netlify function, cached daily).
 // The numbers typed into the page stay as the fallback if the lookup fails.
 (function () {
